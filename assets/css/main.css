@@ -302,12 +302,22 @@ body.field-log .masthead h1 {
   text-wrap: balance;
 }
 
+body.field-log ::selection {
+  background: rgba(87, 255, 154, 0.24);
+  color: #ffffff;
+}
+
 body.field-log h1 .glitch {
   position: relative;
   display: inline-block;
   color: var(--fg);
   text-shadow: 2px 0 var(--fl-red), -2px 0 var(--fl-green);
   animation: field-log-jitter 4.5s infinite steps(2, end);
+  cursor: pointer;
+}
+
+body.field-log h1 .glitch:hover {
+  text-shadow: 3px 0 var(--fl-red), -3px 0 var(--fl-green);
 }
 
 @keyframes field-log-jitter {
@@ -323,24 +333,11 @@ body.field-log .dek {
 }
 
 body.field-log .editorial-note {
-  margin: 0.85rem 0 0;
-  color: var(--fg);
-  font-size: 13px;
-  letter-spacing: 0.02em;
-  opacity: 0.9;
-}
-
-body.field-log .disclaimer {
-  border-left: 4px solid var(--fl-amber);
-  padding: 10px 12px;
-  background: rgba(255, 209, 102, 0.06);
-  color: #f6e7b2;
-  font-size: 13px;
-  margin: 14px 0 0;
-}
-
-body.field-log .disclaimer p {
-  margin: 0;
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  opacity: 0.82;
 }
 
 body.field-log .entry {
@@ -449,6 +446,64 @@ body.field-log .packet {
   overflow-x: auto;
   font-family: var(--fl-mono);
   font-size: 12px;
+  line-height: 1.5;
+}
+
+body.field-log .ascii-art {
+  background: #060809;
+  border: 1px solid rgba(232, 230, 223, 0.14);
+  border-left: 3px solid rgba(255, 209, 102, 0.45);
+  border-radius: 0;
+  color: #cfc9b8;
+  padding: 14px 16px;
+  margin: 16px 0;
+  overflow-x: auto;
+  font-family: var(--fl-mono);
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: pre;
+  text-shadow: 0 0 8px rgba(87, 255, 154, 0.12);
+}
+
+body.field-log .whisper {
+  margin: 6px 0;
+  padding: 0 4px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(232, 230, 223, 0.065);
+  user-select: text;
+  transition: color 0.25s ease;
+}
+
+body.field-log .whisper::selection {
+  background: rgba(255, 209, 102, 0.25);
+  color: var(--fl-amber);
+}
+
+body.field-log .secret-entry {
+  border: 1px dashed rgba(255, 77, 61, 0.55);
+  background: linear-gradient(180deg, rgba(255, 77, 61, 0.06), #0b0c0e);
+}
+
+body.field-log .secret-entry[hidden] {
+  display: none;
+}
+
+body.field-log.mirror-cracked .masthead {
+  border-color: rgba(255, 77, 61, 0.45);
+  box-shadow: 0 0 28px rgba(255, 77, 61, 0.09);
+}
+
+body.field-log.mirror-cracked .archive-seal {
+  border-color: var(--fl-green);
+  color: var(--fl-green);
+  background: rgba(87, 255, 154, 0.08);
+}
+
+body.field-log .colophon {
+  margin-top: 0.75rem;
+  font-size: 11.5px;
+  color: rgba(168, 163, 150, 0.78);
   line-height: 1.5;
 }
 
