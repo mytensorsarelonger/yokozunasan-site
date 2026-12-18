@@ -1,0 +1,33 @@
+---
+layout: default
+---
+<article class="field-log-article">
+  <header class="masthead">
+    <p class="kicker">
+      <span>{{ page.author | default: "yokozunasan" }}</span>
+      <span aria-hidden="true">·</span>
+      <span>field log</span>
+      <span aria-hidden="true">·</span>
+      <time datetime="{{ page.date | date: '%Y-%m' }}">{{ page.date | date: "%B %Y" }}</time>
+      {% if page.read_time %}
+      <span aria-hidden="true">·</span>
+      <span class="read-time">{{ page.read_time }}</span>
+      {% endif %}
+    </p>
+    <h1>{{ page.display_title | default: page.title }}</h1>
+    {% if page.dek %}
+    <p class="dek">{{ page.dek }}</p>
+    {% endif %}
+    {% if page.editorial_note %}
+    <p class="editorial-note">{{ page.editorial_note }}</p>
+    {% endif %}
+    {% if page.disclaimer %}
+    <aside class="disclaimer" aria-label="Editorial and methodological note">
+      <p>{{ page.disclaimer }}</p>
+    </aside>
+    {% endif %}
+  </header>
+
+  {{ content }}
+</article>
+<p class="back"><a href="{{ '/' | relative_url }}">&larr; index</a></p>

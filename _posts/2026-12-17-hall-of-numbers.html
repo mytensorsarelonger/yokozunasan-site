@@ -1,0 +1,185 @@
+---
+layout: field-log
+title: "The Hall of Numbers"
+display_title: 'The <span class="glitch">Hall</span><br>of<br>Numbers'
+dek: "A fiction/art log about replicating Concept’s Opera-1 on our Slack. The metrics looked merciful. The job did not."
+editorial_note: "A stylized retelling. The numbers are real; the haunting is editorial."
+disclaimer: "This is a fiction/art retelling of the Opera-1 replication post — not a new benchmark and not a head-to-head. Opera-1 is not declared worse than Concept claims; Opera-1’s trained model has not been voted on here, and their data, judge, and votes differ. Whether a trained model beats a teammate remains open — for their model and for mine."
+description: "A fiction/art log about replicating Opera-1 on our Slack: the judge, the replay, and the two times a metric was polishing its own reflection."
+og_title: "The Hall of Numbers"
+og_description: "Both numbers were real. Neither was the job."
+date: 2026-12-17
+author: yokozunasan
+read_time: "~9 min + eerie"
+permalink: /field-log/hall-of-numbers/
+body_class: field-log
+math: false
+---
+<section class="entry rot" aria-labelledby="log-000">
+  <p class="stamp">LOG 000 · BEFORE TRAINING</p>
+  <h2 id="log-000">The ghosts were counted first</h2>
+  <p>249 Worker replies. 269 teammate messages. Blind-labeled by GLM-5.3, authorship scraped from the doors.</p>
+  <div class="measure">
+    <div class="cell"><b class="meh">64% vs 13%</b>workers restated the thread; teammates rarely did.</div>
+    <div class="cell"><b class="meh">12% vs 10%</b>deciding for the group did not separate the rooms.</div>
+    <div class="cell"><b class="meh">κ?</b>intervals overlapped. some ghosts live in both rooms.</div>
+  </div>
+</section>
+
+<section class="entry rot" aria-labelledby="log-001">
+  <p class="stamp">LOG 001 · THE TRAINING ROOM</p>
+  <h2 id="log-001">535 questions split like geology</h2>
+  <p>198 train. 19 validate. 318 capped at 60 words and held below the floor. Inkling 2 Small. Rank-32 LoRA. $22.14.</p>
+  <pre class="packet">reward_signal: DeepSeek
+rubric: rewritten_from_156_blind_votes
+held_out_judge: Opus   # never saw training
+deployable_sibling: Qwen3-32B @ Azure  # $2.63
+note: rank-32 / 32B / step 32 / 32 updates
+      the number 32 is not a message, probably</pre>
+</section>
+
+<section class="entry rot" aria-labelledby="log-002">
+  <p class="stamp">LOG 002 · THE TABLE THAT LIED POLITELY</p>
+  <h2 id="log-002">Shorter is not the same as better</h2>
+  <p class="poem">teammates      median 19
+untrained       median 72
+reward-step-32  median 17
+azure-sibling   median 16.5
+
+restating   47 → 19 → 10
+deciding    21 → 10 →  3
+wait/test   44 → 11 →  3
+
+the 17-word reply has less room
+to haunt you. that is not innocence.</p>
+  <p><small>habit drops were real but length-entangled. remember: plain threads.</small></p>
+</section>
+
+<section class="entry rot" aria-labelledby="log-003">
+  <p class="stamp">LOG 003 · ROOM ONE — THE JUDGE</p>
+  <h2 id="log-003">80 / 22 / 30 / 28</h2>
+  <div class="measure">
+    <div class="cell"><b class="bad">80%</b>by the judge that trained it.<br>concept’s comparable headline: 63%.</div>
+    <div class="cell"><b class="good">22%</b>by Opus, the judge not present.<br>strict both-orders: 12% (6 of 49).</div>
+    <div class="cell"><b class="meh">30 / 28</b>blind humans. two voters.<br>step-32 vs real message.</div>
+  </div>
+  <p>
+    The sharpest cut: neither voter preferred the trained model over the untrained one.
+    I picked step 32 over real 9/30; untrained 7/28. Dan: 8/29; untrained 8/26.
+    Training changed what a blind grader counts.
+  </p>
+  <p class="poem">training changed what a blind grader counts
+and changed nothing in what either voter tasted</p>
+  <p>
+    When the distribution shifted, agreement broke.
+    On untrained pairs, judges agreed with me ~72% (κ 0.47).
+    On step-32 pairs, the reward judge agreed 15/30 with me (50%, κ 0.12),
+    and 13/29 with Dan (45%, κ 0.06).
+    Dan’s 62% human-vs-human agreement (κ 0.24) is the floor, not the verdict.
+  </p>
+</section>
+
+<section class="entry rot" aria-labelledby="log-004">
+  <p class="stamp">LOG 004 · ROOM TWO — THE REPLAY</p>
+  <h2 id="log-004">Short, wrong, and live</h2>
+  <p>50 recorded production steps. 37 fit the 40,960-token window. Zero malformed tool calls. Median length fell from ~150 to 46. The median was more adjective than measurement.</p>
+  <pre class="packet">$ deploy sibling --worker=1
+&lt;6 turns later&gt;
+DM: tried to send to a channel worker isn't in
+SLACK: refused
+WORKER: reported the refusal, faithfully
+TEST CHANNEL:
+  reply[0]: copied 2 lines from its instructions
+  reply[1]: apology
+  reply[2]: question back
+  reply[3]: generic list of seven ideas
+  data touched: none
+$ pull --from worker</pre>
+  <p>
+    Cold, off-topic inside a Worker’s real prompt:
+    tuned model went out of role 8/8. Current model: held role 6/8.
+    The 198 training pairs were short replies with no persona, tools, or long prompt.
+    Tuning taught brevity and charged the model its footing.
+  </p>
+  <p>
+    Stripped to its assigned craft — thread + gathered facts, 21 turns / 3 Workers:
+    answered the ask 6/21 vs current model’s 19/21.
+    Invented less — 17/21 supported vs 14/21 — mostly by saying less:
+    28 words vs 67; real replies ran 107.
+    The rest: narrated tool calls, pasted code, or looped one sentence for 1,000+ words.
+  </p>
+</section>
+
+<section class="entry rot" aria-labelledby="log-005">
+  <p class="stamp">LOG 005 · THE SAME MISTAKE, TWICE</p>
+  <h2 id="log-005">Both numbers were real. Neither was the job.</h2>
+  <ul>
+    <li><strong>Keep small tuned models out of tools and routing.</strong> Main model runs tools/decisions/routing. Speaker only words channel replies. Deterministic guardrails. Automatic fallback to the main model’s text.</li>
+    <li><strong>Job first, habits second.</strong> Answers the ask; invents nothing unsupported; omits nothing needed to act. Length is a guardrail, not a goal.</li>
+    <li><strong>Freeze the test before training.</strong> Real turns split by thread/time into dev/test. Set the pass bar up front. Judges must pass relative calibration vs humans on real turns, with human agreement printed beside every score.</li>
+  </ul>
+  <button type="button" id="feed" class="eval-btn" aria-controls="verdict">feed the eval one more average</button>
+  <div id="verdict" class="verdict" role="status" aria-live="polite"></div>
+  <noscript><p class="verdict">average says: ship it. job metric says: no.</p></noscript>
+</section>
+
+<section class="entry rot" aria-labelledby="log-006">
+  <p class="stamp">LOG 006 · WHERE IT STANDS</p>
+  <h2 id="log-006">The new eval already caught a body</h2>
+  <p>
+    Frozen eval: 110 test turns, 50 dev turns. Next tuned model — speaker-only, real turns — ran on dev, uncalibrated.
+    Restating fell &gt;20 points under both habit graders, and it <em>failed the job</em>:
+    missing information the asker needed in a third of replies (vs 5% for the current model).
+    Staging found the matching blind spot: speaker never saw the main model’s draft,
+    so reference-drop checks waved through posting details into a channel the main model had kept to a DM.
+    The speaker is now an editor: rewrites the main model’s draft, blocked from adding anything new.
+  </p>
+</section>
+
+<section class="entry rot" aria-labelledby="log-007">
+  <p class="stamp">LOG 007 · WHAT I HAVEN’T SHOWN</p>
+  <h2 id="log-007">Honesty, left on the table</h2>
+  <p>
+    Two voters, one page of pairs, κ 0.24. I wrote about four in ten held-out channel messages
+    — overlap that would flatter the trained model, not hurt it.
+    Habit graders noisy on restating (κ 0.33–0.73 across six models).
+    Human calibration on the new job grader not run yet. One run per model. No seeds. One company.
+    And one Azure DeepSeek HTTP-400 bug sent 28 of the 32 updates behind step 32
+    through binary win/lose fallback instead of continuous probabilities — Opus saw the same climb,
+    but step 32 might have been a different step without it.
+  </p>
+  <p>No data — the data is our Slack. No code yet — the repo still names internal Workers and channels.</p>
+  <p class="poem">the habits generalized.
+to a second company.
+in a week.
+
+whether the messages are better
+is still open —
+for their model
+and for mine.</p>
+</section>
+
+<footer class="article-footer">
+  <p>Feedback and criticism very welcome — especially on relative calibration, and especially if you think the bar flatters us.</p>
+  <p><a href="https://concept.dev/blog/opera-1" rel="noopener noreferrer">Opera-1’s post</a> · source retelling · yokozunasan</p>
+</footer>
+
+<script>
+  (function () {
+    const lines = [
+      "average says: ship it. job metric says: no.",
+      "κ 0.24 is a floor, not a verdict.",
+      "a 17-word reply has less room to lie. less is not innocent.",
+      "if two graders celebrate and the asker goes missing, the model failed.",
+      "the wheel turns; the guardrail stays."
+    ];
+    const btn = document.getElementById("feed");
+    const out = document.getElementById("verdict");
+    if (!btn || !out) return;
+    let i = 0;
+    btn.addEventListener("click", function () {
+      out.textContent = lines[i % lines.length];
+      i += 1;
+    });
+  })();
+</script>
